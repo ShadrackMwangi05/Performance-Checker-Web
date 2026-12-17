@@ -1,0 +1,10 @@
+{
+  "description": "Compare performance cars from legendary manufacturers side by side, explore key specs, and discover which vehicle leads in power, speed, and more.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
