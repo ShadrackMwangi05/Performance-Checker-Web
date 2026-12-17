@@ -61,12 +61,29 @@ const catalog: Record<Brand, Entry[]> = {
   Nissan: [
     ['Skyline GT-R', 'R34', 1999, 'V·spec', {
       image: 'skyline', displacement: '2,568 cc', engine: 'Twin-turbo inline-six',
-      power: 276, torque: 392, drivetrain: 'AWD',
-      sources: [{
-        name: 'Carfolio 1999 Skyline GT-R V·spec specifications',
-        url: 'https://www.carfolio.com/nissan-skyline-gt-r-v%C2%B7spec-721248',
-        type: 'Published engine, power, torque, and drivetrain specifications',
-      }],
+      power: 276, torque: 392, drivetrain: 'AWD', quarter: 12.2, speed: 180, price: 20000000,
+      sources: [
+        {
+          name: 'Carfolio 1999 Skyline GT-R V·spec specifications',
+          url: 'https://www.carfolio.com/nissan-skyline-gt-r-v%C2%B7spec-721248',
+          type: 'Published engine, power, torque, and drivetrain specifications',
+        },
+        {
+          name: 'Nissan Skyline GT-R R34 performance references',
+          url: 'https://en.wikipedia.org/wiki/Nissan_Skyline_GT-R',
+          type: 'Published R34 quarter-mile test data; 12.2 s is an estimate, as times vary by test and condition',
+        },
+        {
+          name: 'CarImports Kenya — 1999 Skyline GT-R V-Spec',
+          url: 'https://www.carimports.co.ke/car-specification/Learn-more-about-NISSAN-SKYLINE-GT-R-V-SPEC-to-buy-in-Nairobi-Kenya/1501419/',
+          type: 'Confirms this 1999 model is not eligible for normal Kenyan import; the speed figure is a separate stock-market estimate',
+        },
+        {
+          name: 'Khushi Motors — Nissan GT-R pricing in Kenya (2026)',
+          url: 'https://khushimotors.com/blog/nissan-gtr-price-review-and-features',
+          type: 'Local market context; KSh 20,000,000 is a rough resale estimate for a clean, already-registered collector car, not a verified V·spec listing or import quote',
+        },
+      ],
       verified: '2026-12-17',
     }],
     ['Skyline GT-R', 'R32', 1989, 'GT-R'], ['Skyline GT-R', 'R33', 1997, 'NISMO 400R'],
