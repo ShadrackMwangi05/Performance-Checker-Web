@@ -77,8 +77,56 @@ function VehicleImage({ vehicle, className }: { vehicle?: Vehicle; className: st
   const [failed, setFailed] = useState(false)
   return <div className={`relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_70%_40%,#272a34,#151519_75%)] ${className}`}>
     {vehicle?.image && !failed ? <><img src={vehicle.image} alt={`Illustrative render of the ${vehicle.manufacturer} ${vehicle.model}`} onError={() => setFailed(true)} className="absolute inset-0 -z-10 size-full object-cover object-[center_53%]" /><span className="absolute right-3 top-3 rounded bg-black/85 px-2 py-1 text-[12px] font-semibold">Editorial render</span></> :
-      <div className="absolute inset-0 grid place-content-center justify-items-center gap-2 text-muted"><Icon name="car" className="size-11" /><span className="text-sm">{vehicle ? 'Image unavailable' : 'Select a vehicle'}</span></div>}
+      vehicle ? <><VehicleArtwork vehicle={vehicle} /><span className="absolute right-3 top-3 rounded bg-black/85 px-2 py-1 text-[12px] font-semibold">Illustrative identity</span></> :
+      <div className="absolute inset-0 grid place-content-center justify-items-center gap-2 text-muted"><Icon name="car" className="size-11" /><span className="text-sm">Select a vehicle</span></div>}
   </div>
+}
+const vehiclePaint: Record<Vehicle['manufacturer'], string> = {
+  Toyota: '#e64b3c', Mitsubishi: '#df3448', Mazda: '#e34b58', Porsche: '#e3b83c',
+  Lamborghini: '#b7d63b', Ferrari: '#e63832', Nissan: '#4b9ed8', Ford: '#4e86d4',
+  Dodge: '#b9c84a', 'Chevrolet Corvette': '#e5bc44',
+}
+function VehicleArtwork({ vehicle }: { vehicle: Vehicle }) {
+  const name = `${vehicle.model} ${vehicle.variant}`.toLowerCase()
+  const roadster = /miata|mr2|spyder|roadster|z432/.test(name)
+  const race = /787b|gt3|gt2|gt4|acr|z06|zr1|pista|gto|gt500|demon|svj|speciale|stradale/.test(name)
+  const paint = vehiclePaint[vehicle.manufacturer]
+  const roof = roadster
+    ? 'M178 169 205 145 283 145 314 169Z'
+    : race
+      ? 'M171 169 202 132 289 132 324 169Z'
+      : 'M165 169 197 125 292 125 330 169Z'
+  return <svg role="img" aria-label={`Illustrative identity for ${vehicle.year} ${vehicle.manufacturer} ${vehicle.model} ${vehicle.variant}`} className="absolute inset-0 size-full" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id={`art-bg-${vehicle.id}`} x1="0" y1="0" x2="1" y2="1">
+        <stop stopColor="#252831" /><stop offset="1" stopColor="#111216" />
+      </linearGradient>
+      <linearGradient id={`art-car-${vehicle.id}`} x1="0" y1="0" x2="0" y2="1">
+        <stop stopColor={paint} /><stop offset="1" stopColor="#24252a" />
+      </linearGradient>
+      <linearGradient id={`art-glass-${vehicle.id}`} x1="0" y1="0" x2="1" y2="1">
+        <stop stopColor="#d5e8f5" stopOpacity=".78" /><stop offset="1" stopColor="#526779" stopOpacity=".62" />
+      </linearGradient>
+    </defs>
+    <rect width="600" height="320" fill={`url(#art-bg-${vehicle.id})`} />
+    <circle cx="486" cy="92" r="118" fill={paint} opacity=".11" />
+    <path d="M0 254 154 218 317 246 600 183v137H0Z" fill="#08090c" opacity=".8" />
+    <path d="M38 228h524M76 243h446" stroke="#fff" strokeOpacity=".08" strokeWidth="2" />
+    <text x="40" y="52" fill={paint} fontFamily="Arial,sans-serif" fontSize="16" fontWeight="700" letterSpacing="3">{vehicle.manufacturer.toUpperCase()}</text>
+    <text x="38" y="98" fill="#f3f3f5" fontFamily="Arial,sans-serif" fontSize="37" fontWeight="800">{vehicle.model}</text>
+    <text x="42" y="127" fill="#b9bbc4" fontFamily="Arial,sans-serif" fontSize="14" letterSpacing="2">{`${vehicle.year}  /  ${vehicle.generation}  /  ${vehicle.variant}`}</text>
+    {race && <path d="M405 168v-34h42v8h-31v26M415 134h46" fill="none" stroke={paint} strokeWidth="7" strokeLinejoin="round" />}
+    <path d="M91 204 119 177l46-12 44-16h95l39 17 42 13 48 10 18 17-11 20h-27a25 25 0 0 0-48 0H190a25 25 0 0 0-48 0h-39l-15-9Z" fill={`url(#art-car-${vehicle.id})`} stroke="#fff" strokeOpacity=".4" strokeWidth="2" />
+    <path d={roof} fill={`url(#art-glass-${vehicle.id})`} stroke="#fff" strokeOpacity=".4" strokeWidth="2" />
+    <path d="M248 146v25M303 146l22 23M204 177h119" stroke="#16181c" strokeOpacity=".7" strokeWidth="3" />
+    <path d="M90 204h24M415 194h34" stroke="#fff2cb" strokeWidth="5" strokeLinecap="round" />
+    <circle cx="166" cy="215" r="23" fill="#0b0c0f" stroke="#a9abb3" strokeWidth="4" />
+    <circle cx="166" cy="215" r="9" fill={paint} />
+    <circle cx="368" cy="215" r="23" fill="#0b0c0f" stroke="#a9abb3" strokeWidth="4" />
+    <circle cx="368" cy="215" r="9" fill={paint} />
+    <path d="M150 215h32M166 199v32M352 215h32M368 199v32" stroke="#d8d9de" strokeOpacity=".6" strokeWidth="2" />
+    <text x="42" y="290" fill="#9699a4" fontFamily="Arial,sans-serif" fontSize="12" letterSpacing="3">PERFORMANCE CHECKER · VEHICLE ILLUSTRATION</text>
+  </svg>
 }
 type Slot = { brand: string; id: string }
 const toSlot = (v?: Vehicle): Slot => ({ brand: v?.manufacturer ?? '', id: v?.id ?? '' })
@@ -144,7 +192,7 @@ function Comparison({ a, b }: { a: Vehicle; b: Vehicle }) {
           const isWinner = competitive.some(k => k === key && winner(a, b, k) === (i ? 'b' : 'a'))
           return <div key={key} className={`flex min-h-[73px] flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-white/10 px-4 py-2 ${isWinner ? 'bg-accent/10' : ''}`}>
             <dt className="flex items-center gap-2 text-sm text-muted"><Icon name={icon} className="size-4" />{label}</dt>
-            <dd className={`text-right ${isWinner ? 'text-accent' : ''} ${typeof value === 'number' ? 'font-display text-3xl font-bold' : 'text-sm font-semibold'}`}>{value == null ? 'Unavailable' : key === 'price' ? `KSh ${value.toLocaleString('en-KE')}` : key === 'speed' && v.speedLowerBound ? `>${value}` : value}{value != null && unit && <small className="ml-1 font-sans text-sm font-medium">{unit}</small>}{isWinner && <span className="sr-only"> — category winner</span>}</dd>
+            <dd className={`text-right ${isWinner ? 'text-accent' : ''} ${typeof value === 'number' && key !== 'price' ? 'font-display text-3xl font-bold' : 'text-sm font-semibold'}`}>{value == null ? 'Unavailable' : key === 'price' && v.priceRange ? `KSh ${v.priceRange[0].toLocaleString('en-KE')}–${v.priceRange[1].toLocaleString('en-KE')}` : key === 'price' ? `KSh ${value.toLocaleString('en-KE')}` : key === 'speed' && v.speedLowerBound ? `>${value}` : value}{value != null && unit && <small className="ml-1 font-sans text-sm font-medium">{unit}</small>}{isWinner && <span className="sr-only"> — category winner</span>}</dd>
           </div>
         })}</dl>
         <div className="min-h-28 space-y-1 p-4 text-sm leading-relaxed text-muted">{v.sources.length ? v.sources.map(s => <p key={s.url}><a className="text-accent underline underline-offset-4" href={s.url} target="_blank" rel="noreferrer">{s.name}</a> — {s.type}.</p>) : <p>No verified performance figures are published in this catalog for this vehicle.</p>}{v.verified && <p>Source checked <time dateTime={v.verified}>{v.verified}</time>.</p>}</div>
@@ -154,7 +202,7 @@ function Comparison({ a, b }: { a: Vehicle; b: Vehicle }) {
       <Label>THE FINISH LINE</Label><h2 className="mb-4 mt-1 flex items-center gap-3 font-display text-4xl font-bold uppercase"><Icon name="trophy" className="size-7 text-accent" /> Performance Verdict</h2>
       <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">{competitive.map((metric, i) => { const result = outcomes[i]; const v = result === 'a' ? a : result === 'b' ? b : null; return <div key={metric} className="rounded border border-white/10 bg-[#121214] px-3 py-2"><p className="text-sm text-muted">{['Higher horsepower', 'Higher torque', 'Faster quarter mile', 'Higher top speed'][i]}</p><p className="mt-1 font-display text-xl font-bold">{v?.model ?? (result === 'tie' ? 'Tie' : 'Insufficient data')}</p></div> })}</div>
       <p className="mt-4 text-sm leading-relaxed">{!measured ? 'There aren’t enough shared figures to name a performance leader.' : `${lead ? `${lead.model} leads ${Math.max(aCount,bCount)} of ${measured} comparable categories.` : `The cars are tied across ${measured} comparable categories.`} ${measured < 4 ? 'This verdict is limited to the figures available for both cars.' : ''}`}</p>
-      <p className="mt-2 text-sm leading-relaxed text-muted">Drivetrain: {a.drivetrain && b.drivetrain ? (a.drivetrain === b.drivetrain ? `Both use ${a.drivetrain}.` : `${a.model} uses ${a.drivetrain}; ${b.model} uses ${b.drivetrain}.`) : 'Not enough data to compare.'} Price: {a.price != null && b.price != null ? `KSh ${Math.abs(a.price - b.price).toLocaleString('en-KE')} difference.` : 'Kenyan market estimates unavailable for this pair.'} Neither category is scored. Prices, when listed, are estimates, not offers.</p>
+      <p className="mt-2 text-sm leading-relaxed text-muted">Drivetrain: {a.drivetrain && b.drivetrain ? (a.drivetrain === b.drivetrain ? `Both use ${a.drivetrain}.` : `${a.model} uses ${a.drivetrain}; ${b.model} uses ${b.drivetrain}.`) : 'Not enough data to compare.'} Price: {a.price != null && b.price != null ? `KSh ${Math.abs(a.price - b.price).toLocaleString('en-KE')} estimated midpoint difference.` : 'Kenyan market estimates unavailable for this pair.'} Neither category is scored. Price ranges are estimates, not offers.</p>
     </div>
   </section>
 }
@@ -169,7 +217,7 @@ function ComparePreview() {
   </div></section>
 }
 function About() {
-  return <section id="about" className="relative isolate scroll-mt-[72px] overflow-hidden border-y border-white/10 bg-[#0e0d0d] py-16 sm:py-24"><img src={`${assets}culture.webp`} alt="" onError={e => { e.currentTarget.hidden = true }} className="absolute inset-0 -z-20 size-full object-cover object-[63%_55%]" /><div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#0d0c0ce8,#0d0c0c55)]" /><div className={wrap}><Label>BUILT FOR ENTHUSIASTS</Label><h2 className="mt-2 font-display text-5xl font-extrabold uppercase sm:text-6xl">More than <span className="text-accent">numbers.</span></h2><p className="mb-6 mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#d1d1d7]">From rally-bred legends to American muscle and race-inspired supercars, every machine has a story. Performance Checker puts their engineering side by side, with sources where available and no guesswork when the numbers are missing.</p><a className={secondary} href="#brands">EXPLORE THE GARAGE <Icon name="arrow" /></a></div></section>
+  return <section id="about" className="relative isolate scroll-mt-[72px] overflow-hidden border-y border-white/10 bg-[#0e0d0d] py-16 sm:py-24"><img src={`${assets}culture.webp`} alt="" onError={e => { e.currentTarget.hidden = true }} className="absolute inset-0 -z-20 size-full object-cover object-[63%_55%]" /><div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#0d0c0ce8,#0d0c0c55)]" /><div className={wrap}><Label>BUILT FOR ENTHUSIASTS</Label><h2 className="mt-2 font-display text-5xl font-extrabold uppercase sm:text-6xl">More than <span className="text-accent">numbers.</span></h2><p className="mb-6 mt-3 max-w-[460px] text-[15px] leading-relaxed text-[#d1d1d7]">From rally-bred legends to American muscle and race-inspired supercars, every machine has a story. Compare published specifications where available, with clearly labeled performance and Kenyan price estimates when exact data or local listings are unavailable.</p><a className={secondary} href="#brands">EXPLORE THE GARAGE <Icon name="arrow" /></a></div></section>
 }
 function Footer() {
   return <footer className="bg-[#0d0d0f]"><div className={`${wrap} flex flex-wrap items-center justify-between gap-5 py-7`}><Logo /><p className="text-sm text-muted">You select, we spec. · © {new Date().getFullYear()} Performance Checker</p><a href="#home" className="flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">Back to top ↑</a></div></footer>
