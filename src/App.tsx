@@ -76,7 +76,7 @@ function BrandGarage({ onBrand }: { onBrand: (brand: string) => void }) {
 function VehicleImage({ vehicle, className }: { vehicle?: Vehicle; className: string }) {
   const [failed, setFailed] = useState(false)
   return <div className={`relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_70%_40%,#272a34,#151519_75%)] ${className}`}>
-    {vehicle?.image && !failed ? <><img src={vehicle.image} alt={`Illustrative render of the ${vehicle.manufacturer} ${vehicle.model}`} onError={() => setFailed(true)} className="absolute inset-0 -z-10 size-full object-cover object-[center_53%]" /><span className="absolute right-3 top-3 rounded bg-black/85 px-2 py-1 text-[12px] font-semibold">Editorial render</span></> :
+    {vehicle?.image && !failed ? <><img src={vehicle.image} alt={`Photo of the ${vehicle.year} ${vehicle.manufacturer} ${vehicle.model}`} onError={() => setFailed(true)} className="absolute inset-0 -z-10 size-full object-cover object-[center_53%]" /><span className="absolute right-3 top-3 rounded bg-black/85 px-2 py-1 text-[12px] font-semibold">Vehicle photo</span></> :
       vehicle ? <><VehicleArtwork vehicle={vehicle} /><span className="absolute right-3 top-3 rounded bg-black/85 px-2 py-1 text-[12px] font-semibold">Illustrative identity</span></> :
       <div className="absolute inset-0 grid place-content-center justify-items-center gap-2 text-muted"><Icon name="car" className="size-11" /><span className="text-sm">Select a vehicle</span></div>}
   </div>

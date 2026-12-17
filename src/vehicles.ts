@@ -263,8 +263,13 @@ export const vehicles: Vehicle[] = brands.flatMap(([manufacturer]) =>
       throw new Error(`Incomplete vehicle data for ${key}`)
     }
 
+    const id = `${manufacturer}-${model}-${year}-${variant}`.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
+    const imagePath = details?.image
+      ? `${details.image}${/\.(?:webp|jpe?g|png)$/i.test(details.image) ? '' : '.webp'}`
+      : `photos/${id}.jpg`
+
     return {
-      id: `${manufacturer}-${model}-${year}-${variant}`.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''),
+      id,
       manufacturer, model, generation, year, variant,
       ...specs,
       sources: [...new Map([
@@ -273,7 +278,7 @@ export const vehicles: Vehicle[] = brands.flatMap(([manufacturer]) =>
       ].map(source => [source.url, source])).values()],
       verified: details?.verified ?? null,
       priceRange: details?.priceRange ?? priceRangeFor(specs.price),
-      image: details?.image ? `${import.meta.env.BASE_URL}automotive/${details.image}.webp` : null,
+      image: `${import.meta.env.BASE_URL}automotive/${imagePath}`,
     }
   })
 )
