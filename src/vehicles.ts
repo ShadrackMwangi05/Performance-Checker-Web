@@ -59,7 +59,16 @@ const catalog: Record<Brand, Entry[]> = {
     ['250 GTO', '250', 1962, 'Series I'],
   ],
   Nissan: [
-    ['Skyline GT-R', 'R34', 1999, 'V·spec', { image: 'skyline' }],
+    ['Skyline GT-R', 'R34', 1999, 'V·spec', {
+      image: 'skyline', displacement: '2,568 cc', engine: 'Twin-turbo inline-six',
+      power: 276, torque: 392, drivetrain: 'AWD',
+      sources: [{
+        name: 'Carfolio 1999 Skyline GT-R V·spec specifications',
+        url: 'https://www.carfolio.com/nissan-skyline-gt-r-v%C2%B7spec-721248',
+        type: 'Published engine, power, torque, and drivetrain specifications',
+      }],
+      verified: '2026-12-17',
+    }],
     ['Skyline GT-R', 'R32', 1989, 'GT-R'], ['Skyline GT-R', 'R33', 1997, 'NISMO 400R'],
     ['Skyline GT-R', 'R34', 2002, 'V·spec II Nür'], ['GT-R', 'R35', 2009, 'Premium'], ['GT-R', 'R35', 2020, 'NISMO', { displacement: '3.8 L', engine: 'Twin-turbo V6', power: 600, drivetrain: 'AWD', sources: published('nissan/gt-r-2020'), verified: '2026-12-17' }],
     ['Fairlady Z', 'S30', 1969, 'Z432'], ['300ZX', 'Z32', 1990, 'Twin Turbo'], ['Silvia', 'S15', 1999, 'Spec-R'], ['Z', 'RZ34', 2024, 'NISMO'],
