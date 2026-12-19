@@ -16,7 +16,6 @@
 /public/automotive/*.webp -filter -diff -merge -text
 /public/automotive/**/*.webp -filter -diff -merge -text
 /public/automotive/photos/*.jpg -filter -diff -merge -text
-/public/automotive/photos/*.jpg -filter -diff -merge -text
 *.psd                filter=lfs diff=lfs merge=lfs -text
 *.ai                 filter=lfs diff=lfs merge=lfs -text
 *.sketch             filter=lfs diff=lfs merge=lfs -text

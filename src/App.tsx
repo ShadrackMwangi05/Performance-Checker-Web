@@ -130,7 +130,7 @@ function VehicleArtwork({ vehicle }: { vehicle: Vehicle }) {
 }
 type Slot = { brand: string; id: string }
 const toSlot = (v?: Vehicle): Slot => ({ brand: v?.manufacturer ?? '', id: v?.id ?? '' })
-const defaults = [vehicles[0], vehicles.find(v => v.image?.endsWith('/skyline.webp'))!].map(toSlot)
+const defaults = [vehicles[0], vehicles.find(v => v.id === 'nissan-skyline-gt-r-1999-v-spec')!].map(toSlot)
 function getVehicle(slot: Slot) { return vehicles.find(v => v.id === slot.id) }
 function getInitial(): { slots: Slot[]; compared: boolean; invalid: boolean } {
   const q = new URLSearchParams(location.hash.startsWith('#compare?') ? location.hash.split('?')[1] : '')

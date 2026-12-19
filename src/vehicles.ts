@@ -66,7 +66,7 @@ const catalog: Record<Brand, Entry[]> = {
   ],
   Nissan: [
     ['Skyline GT-R', 'R34', 1999, 'V·spec', {
-      image: 'skyline', displacement: '2,568 cc', engine: 'Twin-turbo inline-six',
+      image: 'photos/nissan-skyline-gt-r-r34.jpg', displacement: '2,568 cc', engine: 'Twin-turbo inline-six',
       power: 276, torque: 392, drivetrain: 'AWD', quarter: 12.2, speed: 180, price: 20000000,
       sources: [
         {
@@ -92,9 +92,15 @@ const catalog: Record<Brand, Entry[]> = {
       ],
       verified: '2026-12-17',
     }],
-    ['Skyline GT-R', 'R32', 1989, 'GT-R'], ['Skyline GT-R', 'R33', 1997, 'NISMO 400R'],
-    ['Skyline GT-R', 'R34', 2002, 'V·spec II Nür'], ['GT-R', 'R35', 2009, 'Premium'], ['GT-R', 'R35', 2020, 'NISMO', { displacement: '3.8 L', engine: 'Twin-turbo V6', power: 600, drivetrain: 'AWD', sources: published('nissan/gt-r-2020'), verified: '2026-12-17' }],
-    ['Fairlady Z', 'S30', 1969, 'Z432'], ['300ZX', 'Z32', 1990, 'Twin Turbo'], ['Silvia', 'S15', 1999, 'Spec-R'], ['Z', 'RZ34', 2024, 'NISMO'],
+    ['Skyline GT-R', 'R32', 1989, 'GT-R', { image: 'photos/nissan-skyline-gt-r-r32.jpg' }],
+    ['Skyline GT-R', 'R33', 1997, 'NISMO 400R', { image: 'photos/nissan-skyline-gt-r-r33.jpg' }],
+    ['Skyline GT-R', 'R34', 2002, 'V·spec II Nür', { image: 'photos/nissan-skyline-gt-r-r34.jpg' }],
+    ['GT-R', 'R35', 2009, 'Premium', { image: 'photos/nissan-gt-r-r35-2009.jpg' }],
+    ['GT-R', 'R35', 2020, 'NISMO', { image: 'photos/nissan-gt-r-r35-nismo.jpg', displacement: '3.8 L', engine: 'Twin-turbo V6', power: 600, drivetrain: 'AWD', sources: published('nissan/gt-r-2020'), verified: '2026-12-17' }],
+    ['Fairlady Z', 'S30', 1969, 'Z432', { image: 'photos/nissan-fairlady-z-s30.jpg' }],
+    ['300ZX', 'Z32', 1990, 'Twin Turbo', { image: 'photos/nissan-300zx-z32.jpg' }],
+    ['Silvia', 'S15', 1999, 'Spec-R', { image: 'photos/nissan-silvia-s15.jpg' }],
+    ['Z', 'RZ34', 2024, 'NISMO', { image: 'photos/nissan-z-rz34-nismo.jpg' }],
   ],
   Ford: [
     ['Mustang', 'S550', 2020, 'Shelby GT500', { displacement: '5,163 cc', engine: 'Supercharged V8', power: 760, torque: 847, drivetrain: 'RWD', quarter: 11.3, speed: 290, sources: roadTest('ford/mustang-shelby-gt500-2020'), verified: '2026-12-17' }], ['Mustang', 'S550', 2016, 'Shelby GT350R'], ['Mustang', 'S650', 2024, 'Dark Horse'],
