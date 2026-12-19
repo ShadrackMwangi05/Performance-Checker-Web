@@ -137,9 +137,16 @@ const catalog: Record<Brand, Entry[]> = {
     ['Viper', 'VX I', 2016, 'ACR', { image: 'photos/dodge-viper-acr-2016.jpg' }],
   ],
   'Chevrolet Corvette': [
-    ['Corvette', 'C8', 2023, 'Z06 with Z07 Performance Package', { displacement: '5,463 cc', engine: 'Naturally aspirated flat-plane V8', power: 670, torque: 624, drivetrain: 'RWD', quarter: 10.5, speed: 304, sources: roadTest('chevrolet/corvette-z06-2023'), verified: '2026-12-17' }], ['Corvette', 'C8', 2024, 'E-Ray'], ['Corvette', 'C8', 2025, 'ZR1'],
-    ['Corvette', 'C7', 2019, 'ZR1'], ['Corvette', 'C7', 2015, 'Z06'], ['Corvette', 'C6', 2009, 'ZR1'],
-    ['Corvette', 'C6', 2006, 'Z06'], ['Corvette', 'C4', 1990, 'ZR-1'], ['Corvette Sting Ray', 'C2', 1963, '327 Fuel Injection'], ['Corvette', 'C3', 1969, 'L88'],
+    ['Corvette', 'C8', 2023, 'Z06 with Z07 Performance Package', { image: 'photos/chevrolet-corvette-z06-2023.jpg', displacement: '5,463 cc', engine: 'Naturally aspirated flat-plane V8', power: 670, torque: 624, drivetrain: 'RWD', quarter: 10.5, speed: 304, sources: roadTest('chevrolet/corvette-z06-2023'), verified: '2026-12-17' }],
+    ['Corvette', 'C8', 2024, 'E-Ray', { image: 'photos/chevrolet-corvette-e-ray-2024.jpg' }],
+    ['Corvette', 'C8', 2025, 'ZR1', { image: 'photos/chevrolet-corvette-zr1-2025.jpg' }],
+    ['Corvette', 'C7', 2019, 'ZR1', { image: 'photos/chevrolet-corvette-zr1-2019.jpg' }],
+    ['Corvette', 'C7', 2015, 'Z06', { image: 'photos/chevrolet-corvette-z06-2015.jpg' }],
+    ['Corvette', 'C6', 2009, 'ZR1', { image: 'photos/chevrolet-corvette-zr1-2009.jpg' }],
+    ['Corvette', 'C6', 2006, 'Z06', { image: 'photos/chevrolet-corvette-z06-2006.jpg' }],
+    ['Corvette', 'C4', 1990, 'ZR-1', { image: 'photos/chevrolet-corvette-zr1-1990.jpg' }],
+    ['Corvette Sting Ray', 'C2', 1963, '327 Fuel Injection', { image: 'photos/chevrolet-corvette-sting-ray-1963.jpg' }],
+    ['Corvette', 'C3', 1969, 'L88', { image: 'photos/chevrolet-corvette-l88-1969.jpg' }],
   ],
 }
 
