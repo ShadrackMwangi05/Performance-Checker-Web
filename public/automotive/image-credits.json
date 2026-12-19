@@ -135,6 +135,86 @@
       "source": "https://commons.wikimedia.org/wiki/File:Nissan_Z_NISMO,_2023,_front.jpg",
       "license": "CC0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "photos/porsche-911-gt3-rs-992.jpg",
+      "title": "Porsche 992 GT3 RS",
+      "author": "Alexander Migl",
+      "source": "https://commons.wikimedia.org/wiki/File:Porsche_992_GT3_RS_DSC_9055.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "photos/porsche-911-gt2-rs-991.jpg",
+      "title": "Porsche 991 GT2 RS",
+      "author": "Alexandre Prévot",
+      "source": "https://commons.wikimedia.org/wiki/File:Porsche_991_GT2_RS_(41654760692)_(cropped).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "file": "photos/porsche-911-turbo-s-992.jpg",
+      "title": "Porsche 992 Turbo S",
+      "author": "Alexander Migl",
+      "source": "https://commons.wikimedia.org/wiki/File:Porsche_992_Turbo_S_1X7A0413.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "photos/porsche-911-carrera-rs-1973.jpg",
+      "title": "Porsche 911 Carrera RS 2.7 (1972)",
+      "author": "Alexander Migl",
+      "source": "https://commons.wikimedia.org/wiki/File:Porsche_911_Carrera_RS_2.7_(1972)_Solitude_Revival_2022_1X7A0355.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "photos/porsche-911-turbo-930.jpg",
+      "title": "1976 Porsche 930 Turbo",
+      "author": "Mr.choppers",
+      "source": "https://commons.wikimedia.org/wiki/File:1976_Porsche_930_Turbo,_Emerald_Green_met,_front_left.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "file": "photos/porsche-959.jpg",
+      "title": "Porsche 959",
+      "author": "M 93",
+      "source": "https://commons.wikimedia.org/wiki/File:Porsche_959_%E2%80%93_Frontansicht_(2),_21._M%C3%A4rz_2013,_D%C3%BCsseldorf.jpg",
+      "license": "CC BY-SA 3.0 de",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/"
+    },
+    {
+      "file": "photos/porsche-carrera-gt.jpg",
+      "title": "Porsche Carrera GT at Goodwood",
+      "author": "Brian Snelson",
+      "source": "https://commons.wikimedia.org/wiki/File:Porsche_Carrera_GT_-_Goodwood_Breakfast_Club_(July_2008).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "file": "photos/porsche-918-spyder.jpg",
+      "title": "2015 Porsche 918 Spyder Platinum Silver Metallic",
+      "author": "MrWalkr",
+      "source": "https://commons.wikimedia.org/wiki/File:2015_Porsche_918_Spyder_Platinum_Silver_Metallic_SCD_24.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "photos/porsche-718-cayman-gt4-rs.jpg",
+      "title": "2022 Porsche 718 Cayman GT4 RS Weissach",
+      "author": "MrWalkr",
+      "source": "https://commons.wikimedia.org/wiki/File:2022_Porsche_718_Cayman_GT4_RS_Weissach.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "photos/porsche-944-turbo.jpg",
+      "title": "1989 Porsche 944 Turbo",
+      "author": "MercurySable99",
+      "source": "https://commons.wikimedia.org/wiki/File:1989_Porsche_944_Turbo,_front_left,_07-05-2024.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
   ]
 }
