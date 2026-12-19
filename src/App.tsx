@@ -164,11 +164,12 @@ function VehicleSelector({ slot, index, onChange }: { slot: Slot; index: number;
 const rows = [
   ['displacement', 'Engine displacement', '', 'gauge'], ['engine', 'Engine configuration', '', 'gauge'],
   ['power', 'Horsepower', 'HP', 'bolt'], ['torque', 'Torque', 'Nm', 'gauge'], ['drivetrain', 'Drivetrain', '', 'car'],
-  ['quarter', 'Quarter mile', 's', 'flag'], ['speed', 'Top speed', 'km/h', 'gauge'], ['price', 'Estimated Kenyan price', '', 'grid'],
+  ['quarter', 'Quarter-mile time', 's', 'flag'], ['speed', 'Top speed', 'km/h', 'gauge'], ['price', 'Estimated Kenyan price', '', 'grid'],
 ] as const
 const competitive = ['power', 'torque', 'quarter', 'speed'] as const
 type RaceMetric = typeof competitive[number]
-function winner(a: Vehicle, b: Vehicle, metric: RaceMetric) {
+type RaceWinner = 'a' | 'b' | 'tie' | null
+function winner(a: Vehicle, b: Vehicle, metric: RaceMetric): RaceWinner {
   const x = a[metric], y = b[metric]
   if (x == null || y == null) return null
   if (metric === 'speed' && (a.speedLowerBound || b.speedLowerBound)) {
@@ -179,11 +180,68 @@ function winner(a: Vehicle, b: Vehicle, metric: RaceMetric) {
   if (x === y) return 'tie'
   return (metric === 'quarter' ? x < y : x > y) ? 'a' : 'b'
 }
+function getPerformanceVerdict(a: Vehicle, b: Vehicle) {
+  if (a.quarter == null || b.quarter == null) {
+    return {
+      outcome: 'unknown' as const,
+      headline: 'Overall winner unavailable',
+      detail: 'Quarter-mile times are needed for both cars to determine which is faster overall.',
+    }
+  }
+
+  const quarterWinner = winner(a, b, 'quarter')
+  const speedWinner = winner(a, b, 'speed')
+  const carName = (vehicle: Vehicle) => `${vehicle.manufacturer} ${vehicle.model}`
+  const speedLabel = (vehicle: Vehicle) => vehicle.speed == null
+    ? 'unavailable'
+    : `${vehicle.speedLowerBound ? '>' : ''}${vehicle.speed} km/h`
+
+  if (quarterWinner === 'a' || quarterWinner === 'b') {
+    const faster = quarterWinner === 'a' ? a : b
+    const other = quarterWinner === 'a' ? b : a
+    const timeDifference = Math.abs(a.quarter - b.quarter)
+    return {
+      outcome: 'winner' as const,
+      headline: `${carName(faster)} is faster overall`,
+      detail: `${carName(faster)} beats ${carName(other)} by ${timeDifference.toFixed(1)}s in the quarter mile (${a.quarter}s vs ${b.quarter}s).`,
+    }
+  }
+
+  if (quarterWinner === 'tie') {
+    if (speedWinner === 'a' || speedWinner === 'b') {
+      const faster = speedWinner === 'a' ? a : b
+      const other = speedWinner === 'a' ? b : a
+      return {
+        outcome: 'winner' as const,
+        headline: `${carName(faster)} wins the top-speed tiebreaker`,
+        detail: `Both cars ran the quarter mile in ${a.quarter}s. ${carName(faster)} is faster overall with a top speed of ${speedLabel(faster)} versus ${speedLabel(other)}.`,
+      }
+    }
+
+    if (speedWinner === 'tie') {
+      return {
+        outcome: 'tie' as const,
+        headline: 'It’s a tie',
+        detail: `Both cars match at ${a.quarter}s in the quarter mile and ${speedLabel(a)} top speed.`,
+      }
+    }
+
+    return {
+      outcome: 'unknown' as const,
+      headline: 'Top speed can’t break the tie',
+      detail: `Quarter-mile times are tied at ${a.quarter}s, but top-speed data is unavailable or inconclusive.`,
+    }
+  }
+
+  return {
+    outcome: 'unknown' as const,
+    headline: 'Overall winner unavailable',
+    detail: 'Quarter-mile times are needed for both cars to determine which is faster overall.',
+  }
+}
 function Comparison({ a, b }: { a: Vehicle; b: Vehicle }) {
   const outcomes = competitive.map(key => winner(a, b, key))
-  const aCount = outcomes.filter(outcome => outcome === 'a').length, bCount = outcomes.filter(outcome => outcome === 'b').length
-  const measured = outcomes.filter(Boolean).length
-  const lead = aCount === bCount ? null : aCount > bCount ? a : b
+  const verdict = getPerformanceVerdict(a, b)
   return <section id="results" className="scroll-mt-[84px]" aria-labelledby="results-heading">
     <div className="mb-5"><Label>THE NUMBERS</Label><h2 id="results-heading" tabIndex={-1} className="mt-1 font-display text-5xl font-extrabold uppercase">Head-to-head <span className="text-accent">specs</span></h2></div>
     <div className="grid gap-4 md:grid-cols-2">
@@ -193,18 +251,22 @@ function Comparison({ a, b }: { a: Vehicle; b: Vehicle }) {
         <dl>{rows.map(([key, label, unit, icon]) => {
           const value = v[key]
           const isWinner = competitive.some(k => k === key && winner(a, b, k) === (i ? 'b' : 'a'))
-          return <div key={key} className={`flex min-h-[73px] flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-white/10 px-4 py-2 ${isWinner ? 'bg-accent/10' : ''}`}>
+          return <div key={key} className={`flex min-h-[73px] flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-white/10 px-4 py-2 ${isWinner ? 'bg-emerald-400/10' : ''}`}>
             <dt className="flex items-center gap-2 text-sm text-muted"><Icon name={icon} className="size-4" />{label}</dt>
-            <dd className={`text-right ${isWinner ? 'text-accent' : ''} ${typeof value === 'number' && key !== 'price' ? 'font-display text-3xl font-bold' : 'text-sm font-semibold'}`}>{value == null ? 'Unavailable' : key === 'price' && v.priceRange ? `KSh ${v.priceRange[0].toLocaleString('en-KE')}–${v.priceRange[1].toLocaleString('en-KE')}` : key === 'price' ? `KSh ${value.toLocaleString('en-KE')}` : key === 'speed' && v.speedLowerBound ? `>${value}` : value}{value != null && unit && <small className="ml-1 font-sans text-sm font-medium">{unit}</small>}{isWinner && <span className="sr-only"> — category winner</span>}</dd>
+            <dd className={`text-right ${isWinner ? 'text-emerald-300' : ''} ${typeof value === 'number' && key !== 'price' ? 'font-display text-3xl font-bold' : 'text-sm font-semibold'}`}>{value == null ? 'Unavailable' : key === 'price' && v.priceRange ? `KSh ${v.priceRange[0].toLocaleString('en-KE')}–${v.priceRange[1].toLocaleString('en-KE')}` : key === 'price' ? `KSh ${value.toLocaleString('en-KE')}` : key === 'speed' && v.speedLowerBound ? `>${value}` : value}{value != null && unit && <small className="ml-1 font-sans text-sm font-medium">{unit}</small>}{isWinner && <span className="ml-2 inline-flex rounded-full border border-emerald-300/30 bg-emerald-400/10 px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-wider text-emerald-300">Leader</span>}</dd>
           </div>
         })}</dl>
         <div className="min-h-28 space-y-1 p-4 text-sm leading-relaxed text-muted">{v.sources.length ? v.sources.map(s => <p key={s.url}><a className="text-accent underline underline-offset-4" href={s.url} target="_blank" rel="noreferrer">{s.name}</a> — {s.type}.</p>) : <p>No verified performance figures are published in this catalog for this vehicle.</p>}{v.verified && <p>Source checked <time dateTime={v.verified}>{v.verified}</time>.</p>}</div>
       </article>)}
     </div>
-    <div className="mt-6 rounded-md border border-accent/40 bg-[#1b1514] p-5 sm:p-7">
-      <Label>THE FINISH LINE</Label><h2 className="mb-4 mt-1 flex items-center gap-3 font-display text-4xl font-bold uppercase"><Icon name="trophy" className="size-7 text-accent" /> Performance Verdict</h2>
-      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">{competitive.map((metric, i) => { const result = outcomes[i]; const v = result === 'a' ? a : result === 'b' ? b : null; return <div key={metric} className="rounded border border-white/10 bg-[#121214] px-3 py-2"><p className="text-sm text-muted">{['Higher horsepower', 'Higher torque', 'Faster quarter mile', 'Higher top speed'][i]}</p><p className="mt-1 font-display text-xl font-bold">{v?.model ?? (result === 'tie' ? 'Tie' : 'Insufficient data')}</p></div> })}</div>
-      <p className="mt-4 text-sm leading-relaxed">{!measured ? 'There aren’t enough shared figures to name a performance leader.' : `${lead ? `${lead.model} leads ${Math.max(aCount,bCount)} of ${measured} comparable categories.` : `The cars are tied across ${measured} comparable categories.`} ${measured < 4 ? 'This verdict is limited to the figures available for both cars.' : ''}`}</p>
+    <div className="mt-6 rounded-md border border-emerald-400/30 bg-gradient-to-br from-emerald-950/70 via-[#151519] to-[#1b1514] p-5 shadow-lg shadow-emerald-950/20 sm:p-7">
+      <Label>THE FINISH LINE</Label><h2 className="mb-4 mt-1 flex items-center gap-3 font-display text-4xl font-bold uppercase"><Icon name="trophy" className="size-7 text-emerald-300" /> Performance Verdict</h2>
+      <div role="status" aria-live="polite" className="rounded-md border border-white/10 bg-black/20 p-4 sm:p-5">
+        <p className={`font-display text-3xl font-bold leading-tight sm:text-4xl ${verdict.outcome === 'winner' ? 'text-emerald-300' : verdict.outcome === 'tie' ? 'text-amber-200' : 'text-white'}`}>{verdict.headline}</p>
+        <p className="mt-2 text-sm leading-relaxed text-white/85 sm:text-base">{verdict.detail}</p>
+        <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted">Quarter-mile time decides the winner; top speed breaks an exact tie.</p>
+      </div>
+      <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">{competitive.map((metric, i) => { const result = outcomes[i]; const v = result === 'a' ? a : result === 'b' ? b : null; return <div key={metric} className="rounded border border-white/10 bg-[#121214] px-3 py-2"><p className="text-sm text-muted">{['Higher horsepower', 'Higher torque', 'Faster quarter mile', 'Higher top speed'][i]}</p><p className="mt-1 font-display text-xl font-bold">{v?.model ?? (result === 'tie' ? 'Tie' : 'Insufficient data')}</p></div> })}</div>
       <p className="mt-2 text-sm leading-relaxed text-muted">Drivetrain: {a.drivetrain && b.drivetrain ? (a.drivetrain === b.drivetrain ? `Both use ${a.drivetrain}.` : `${a.model} uses ${a.drivetrain}; ${b.model} uses ${b.drivetrain}.`) : 'Not enough data to compare.'} Price: {a.price != null && b.price != null ? `KSh ${Math.abs(a.price - b.price).toLocaleString('en-KE')} estimated midpoint difference.` : 'Kenyan market estimates unavailable for this pair.'} Neither category is scored. Price ranges are estimates, not offers.</p>
     </div>
   </section>
