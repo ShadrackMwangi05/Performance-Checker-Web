@@ -45,10 +45,12 @@ function Hero() {
     <div className={wrap}>
       <div className="pt-[68px] pb-[48px] sm:pt-[70px] sm:pb-[54px]">
         <Label>THE AUTOMOTIVE PERFORMANCE PLATFORM</Label>
-        <h1 id="hero-heading" className="mt-4 font-display text-[clamp(2.9rem,12vw,6.1rem)] leading-[.81] font-extrabold tracking-[-.02em] lg:text-[clamp(6.1rem,8.2vw,8rem)]">PERFORMANCE<span className="block text-accent">CHECKER.</span></h1>
-        <p className="mt-6 font-display text-[28px] leading-none font-bold tracking-[.09em] sm:text-[34px]">YOU SELECT, WE SPEC.</p>
-        <p className="mt-3 max-w-[385px] text-[15px] leading-[1.65] text-[#c0c0c6]">Explore legendary performance machines. Compare their engineering. Discover which one comes out on top.</p>
-        <div className="mt-7 flex flex-wrap gap-3"><a href="#compare" className={primary}>START COMPARING <Icon name="arrow" /></a><a href="#brands" className={secondary}><Icon name="grid" className="size-4" /> EXPLORE BRANDS</a></div>
+        <h1 id="hero-heading" className="hero-entrance hero-entrance--headline mt-4 font-display text-[clamp(2.9rem,12vw,6.1rem)] leading-[.81] font-extrabold tracking-[-.02em] lg:text-[clamp(6.1rem,8.2vw,8rem)]">PERFORMANCE<span className="block text-accent">CHECKER.</span></h1>
+        <div className="hero-entrance hero-entrance--subheadline">
+          <p className="mt-6 font-display text-[28px] leading-none font-bold tracking-[.09em] sm:text-[34px]">YOU SELECT, WE SPEC.</p>
+          <p className="mt-3 max-w-[385px] text-[15px] leading-[1.65] text-[#c0c0c6]">Explore legendary performance machines. Compare their engineering. Discover which one comes out on top.</p>
+        </div>
+        <div className="hero-entrance hero-entrance--actions mt-7 flex flex-wrap gap-3"><a href="#compare" className={primary}>START COMPARING <Icon name="arrow" /></a><a href="#brands" className={secondary}><Icon name="grid" className="size-4" /> EXPLORE BRANDS</a></div>
       </div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#7e7e86]/35 py-[14px] sm:gap-x-9">
         {[[String(vehicles.length), 'VEHICLES'], [String(brands.length), 'MANUFACTURERS'], ['01', 'HEAD-TO-HEAD']].map(([value, text]) => <div key={text} className="flex items-center gap-2.5"><strong className="font-display text-2xl font-bold text-accent">{value}</strong><span className="text-[12px] font-bold tracking-wider text-[#c5c5cb]">{text}</span></div>)}

@@ -13,6 +13,27 @@
   50% { transform: scale(1.045); }
 }
 
+@keyframes hero-fade-slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer utilities {
+  .hero-entrance {
+    animation: hero-fade-slide-up 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-entrance--subheadline { animation-delay: 140ms; }
+  .hero-entrance--actions { animation-delay: 280ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-entrance {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
