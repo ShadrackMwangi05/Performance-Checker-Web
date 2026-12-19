@@ -63,12 +63,16 @@ const catalog: Record<Brand, Entry[]> = {
     ['Aventador', 'LB834', 2019, 'SVJ', { image: 'photos/lamborghini-aventador-2019-svj.jpg' }],
   ],
   Ferrari: [
-    ['F40', 'Tipo F120', 1987, 'Berlinetta', { displacement:'2,936 cc', engine:'Twin-turbo V8', power: 471, torque: 577, speed: 324, drivetrain:'RWD', sources: ferrari('f40') }],
-    ['288 GTO', 'Tipo F114', 1984, 'GTO'], ['F50', 'Tipo F130', 1995, '6-speed manual'], ['Enzo Ferrari', 'Tipo F140', 2002, 'Berlinetta'],
-    ['LaFerrari', 'F150', 2013, 'Coupé'], ['458 Speciale', 'F142', 2014, 'Coupé'], ['488 Pista', 'F142M', 2019, 'Coupé'],
-    ['SF90 Stradale', 'F173', 2021, 'Assetto Fiorano'],
-    ['296 GTB', 'F171', 2022, 'GTB', { displacement:'2,992 cc', engine:'Twin-turbo V6 plug-in hybrid', power: 819, speed: 330, drivetrain:'RWD', sources: ferrari('296-gtb') }],
-    ['250 GTO', '250', 1962, 'Series I'],
+    ['F40', 'Tipo F120', 1987, 'Berlinetta', { image: 'photos/ferrari-f40.jpg', displacement:'2,936 cc', engine:'Twin-turbo V8', power: 471, torque: 577, speed: 324, drivetrain:'RWD', sources: ferrari('f40') }],
+    ['288 GTO', 'Tipo F114', 1984, 'GTO', { image: 'photos/ferrari-288-gto.jpg' }],
+    ['F50', 'Tipo F130', 1995, '6-speed manual', { image: 'photos/ferrari-f50.jpg' }],
+    ['Enzo Ferrari', 'Tipo F140', 2002, 'Berlinetta', { image: 'photos/ferrari-enzo.jpg' }],
+    ['LaFerrari', 'F150', 2013, 'Coupé', { image: 'photos/ferrari-laferrari.jpg' }],
+    ['458 Speciale', 'F142', 2014, 'Coupé', { image: 'photos/ferrari-458-speciale.jpg' }],
+    ['488 Pista', 'F142M', 2019, 'Coupé', { image: 'photos/ferrari-488-pista.jpg' }],
+    ['SF90 Stradale', 'F173', 2021, 'Assetto Fiorano', { image: 'photos/ferrari-sf90-stradale.jpg' }],
+    ['296 GTB', 'F171', 2022, 'GTB', { image: 'photos/ferrari-296-gtb.jpg', displacement:'2,992 cc', engine:'Twin-turbo V6 plug-in hybrid', power: 819, speed: 330, drivetrain:'RWD', sources: ferrari('296-gtb') }],
+    ['250 GTO', '250', 1962, 'Series I', { image: 'photos/ferrari-250-gto.jpg' }],
   ],
   Nissan: [
     ['Skyline GT-R', 'R34', 1999, 'V·spec', {
