@@ -130,13 +130,14 @@ function VehicleArtwork({ vehicle }: { vehicle: Vehicle }) {
 }
 type Slot = { brand: string; id: string }
 const toSlot = (v?: Vehicle): Slot => ({ brand: v?.manufacturer ?? '', id: v?.id ?? '' })
+const areDistinctVehicles = (a?: Vehicle, b?: Vehicle) => Boolean(a && b && a.id !== b.id)
 const defaults = [vehicles[0], vehicles.find(v => v.manufacturer === 'Nissan' && v.model === 'Skyline GT-R' && v.year === 1999)!].map(toSlot)
 function getVehicle(slot: Slot) { return vehicles.find(v => v.id === slot.id) }
 function getInitial(): { slots: Slot[]; compared: boolean; invalid: boolean } {
   const q = new URLSearchParams(location.hash.startsWith('#compare?') ? location.hash.split('?')[1] : '')
   if (!q.has('a') && !q.has('b')) return { slots: defaults, compared: false, invalid: false }
   const pair = [q.get('a'), q.get('b')].map(id => vehicles.find(v => v.id === id))
-  const compared = pair.every(Boolean) && pair[0]?.manufacturer !== pair[1]?.manufacturer
+  const compared = areDistinctVehicles(pair[0], pair[1])
   return { slots: pair.map(toSlot), compared, invalid: !compared }
 }
 function VehicleSelector({ slot, index, onChange }: { slot: Slot; index: number; onChange: (v: Slot) => void }) {
@@ -257,7 +258,7 @@ export default function App() {
   }
   function compare() {
     if (!a || !b) { setMessage('Choose a vehicle for both Car A and Car B.'); return }
-    if (a.manufacturer === b.manufacturer) { setMessage('Choose vehicles from two different manufacturers.'); return }
+    if (!areDistinctVehicles(a, b)) { setMessage('Choose two different vehicles to compare.'); return }
     setMessage(''); setShareUrl(''); setCompared(true); history.replaceState(null, '', linkFor(a,b))
     requestAnimationFrame(() => {
       document.getElementById('results-heading')?.focus({ preventScroll: true })
@@ -269,7 +270,7 @@ export default function App() {
     if (compared && a && b) history.replaceState(null, '', linkFor(b, a))
   }
   async function share() {
-    if (!a || !b || a.manufacturer === b.manufacturer) { setMessage('Select two vehicles from different manufacturers before sharing.'); return }
+    if (!areDistinctVehicles(a, b)) { setMessage('Select two different vehicles before sharing.'); return }
     const url = new URL(linkFor(a,b), location.href).href
     try { await navigator.clipboard.writeText(url); setMessage('Comparison link copied.'); setShareUrl('') }
     catch { setShareUrl(url); setMessage('Copy the comparison link below.') }
@@ -277,7 +278,7 @@ export default function App() {
   return <>
     <Navigation hash={hash} />
     {hash === 'compare' ? <main className={`${wrap} space-y-9 py-9 sm:py-13`}>
-      <div><Label>THE MATCHUP</Label><h1 className="mt-2 font-display text-6xl leading-none font-extrabold uppercase sm:text-7xl">Compare <span className="text-accent">Cars</span></h1><p className="mt-3 text-[15px] text-muted">Choose two vehicles from different manufacturers and see how they stack up.</p><a href={sample} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">Try a sample comparison <Icon name="arrow" className="size-4" /></a></div>
+      <div><Label>THE MATCHUP</Label><h1 className="mt-2 font-display text-6xl leading-none font-extrabold uppercase sm:text-7xl">Compare <span className="text-accent">Cars</span></h1><p className="mt-3 text-[15px] text-muted">Choose any two different vehicles—even from the same manufacturer—and see how they stack up.</p><a href={sample} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">Try a sample comparison <Icon name="arrow" className="size-4" /></a></div>
       <div className="grid gap-4 md:grid-cols-2">{slots.map((slot, i) => <VehicleSelector key={`${resetKey}-${i}`} slot={slot} index={i} onChange={next => { clear(); setSlots(prev => prev.map((s, j) => j === i ? next : s)) }} />)}</div>
       <div>
         <div className="flex flex-wrap gap-3"><button className={primary} onClick={compare}>COMPARE CARS <Icon name="arrow" /></button><button className={secondary} onClick={swap}><Icon name="swap" /> SWAP</button><button className={secondary} onClick={() => { clear(); setSlots([toSlot(), toSlot()]); setResetKey(k => k + 1) }}><Icon name="reset" /> RESET</button><button className={secondary} onClick={share}><Icon name="link" /> SHARE LINK</button></div>
