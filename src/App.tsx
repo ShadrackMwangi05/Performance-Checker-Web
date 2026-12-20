@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { brands, vehicles, type Vehicle } from './vehicles'
 
 const assets = `${import.meta.env.BASE_URL}automotive/`
@@ -289,7 +289,7 @@ function Footer() {
 }
 function route() { return location.hash.slice(1).split('?')[0] || 'home' }
 export default function App() {
-  const [hash, setHash] = useState(route)
+  const [hash, setHash] = useState(() => location.hash === '#compare' ? 'home' : route())
   const [initial] = useState(getInitial)
   const [slots, setSlots] = useState(initial.slots)
   const [compared, setCompared] = useState(initial.compared)
@@ -297,10 +297,9 @@ export default function App() {
   const [resetKey, setResetKey] = useState(0)
   const [shareUrl, setShareUrl] = useState('')
   const a = getVehicle(slots[0]), b = getVehicle(slots[1])
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (location.hash === '#compare') {
       history.replaceState(null, '', `${location.pathname}${location.search}#home`)
-      setHash('home')
     }
     const onHash = () => {
       setHash(route())
