@@ -298,6 +298,10 @@ export default function App() {
   const [shareUrl, setShareUrl] = useState('')
   const a = getVehicle(slots[0]), b = getVehicle(slots[1])
   useEffect(() => {
+    if (location.hash === '#compare') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#home`)
+      setHash('home')
+    }
     const onHash = () => {
       setHash(route())
       if (location.hash.startsWith('#compare?')) {
